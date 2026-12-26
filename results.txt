@@ -1,0 +1,22 @@
+== A. Plain payment on Besu, as an observer sees it ==
+  sender: 0xE84a5CbFA6F72bc7727cfAFfeFF3fa61b6a67AF1 
+  recipient: 0x2020202020202020202020202020202020202020 
+  value: 425 
+  memo: invoice 9001
+
+== B. Enygma transferBatch on the same Besu, as an observer sees it ==
+  function: transferBatch | submitted by: 0xE84a5CbFA6F72bc7727cfAFfeFF3fa61b6a67AF1 | native value: 0
+  chainIds in clear: 10 20
+  public keys in clear: 5001 5002
+  nullifier: 0x6bfe6d6c255ca6212e ... | proof block: 94
+  commitments (curve points): ['0x2a0c527d970f...', '0xee776340a91d...', '0x657fbf54a225...', '0xee776340a91d...']
+  messages stored as submitted: [b'opaque-stand-in-1', b'opaque-stand-in-2']
+  amount 425 appears as a calldata word: False
+  events: 2 logs
+    TransactionSuccessful {'senderAddress': '0xE84a5CbFA6F72bc7727cfAFfeFF3fa61b6a67AF1'}
+    NullifierConsumed {'resourceId': 'beef', 'nullifier': 190808629526655944359135470135607364208674962070542810546599871771749367985, 'blockNumber': 94, 'txType': 3}
+  chain 20 pending balance readable by anyone: ['0x657fbf54a225...', '0xee776340a91d...']
+
+== C. Can the commitment be opened? (credit side) ==
+  with the blinding factor r: 425
+  with a wrong r, amounts 400-450: None
