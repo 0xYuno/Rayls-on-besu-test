@@ -20,6 +20,4 @@ $B --data-path=data --genesis-file=genesis.json --node-private-key-file=$(echo g
 trap "kill $!" EXIT; sleep 12
 (cd $REPO && forge script src/test/scratch/DeployEnygmaToBesu.s.sol:DeployEnygmaToBesu --rpc-url http://127.0.0.1:8545 --broadcast --slow --legacy --with-gas-price 0 --offline > $T/deploy.log 2>&1)
 cd $H/A-two-party; python3 observe.py | tee results.txt
-mkdir -p $REPO/src/test/scratch; cp $H/B-six-party/DeployEnygmaK6.s.sol $REPO/src/test/scratch/
-(cd $REPO && forge script src/test/scratch/DeployEnygmaK6.s.sol:DeployEnygmaK6 --rpc-url http://127.0.0.1:8545 --broadcast --slow --legacy --with-gas-price 0 --offline > $T/deploy6.log 2>&1)
-cd $H/B-six-party; python3 observe_k6.py | tee results_k6.txt
+kill $!; trap - EXIT; bash $H/B-six-party/run-b.sh
