@@ -1,0 +1,26 @@
+== 1. One transfer, built with Rayls' functions, read back from Besu ==
+  chain 10: 0x766d1caee8c15495...
+  chain 20: 0x118af71e869425cc...
+  chain 30: 0x275a021e0ae91ad0...
+  chain 40: 0x7abff9013d17e11a...
+  chain 50: 0x1ed696e1ae3e75bc...
+  chain 60: 0x904a689db5059197...
+  all six different, none is the identity point: True
+  sum of the six commitments is the identity point (amounts and blinding cancel): True
+  outsider, slots that open with blinding 0 and an amount in [-1000, 1000]: 0
+
+== 2. One decoy (chain 20), using only its own secret ==
+  its own slot opens to: 0
+  other slots it can open with its factor: 0
+
+== 3. All four decoys pool what they know ==
+  slots shown to hold 0: [20, 40, 50, 60]
+  slots left (sender and recipient are among these): [10, 30]
+
+== 4. Holder of every shared secret (assumption: e.g. someone given all of them) ==
+  chain 10: amount -425
+  chain 20: amount 0
+  chain 30: amount 425
+  chain 40: amount 0
+  chain 50: amount 0
+  chain 60: amount 0
